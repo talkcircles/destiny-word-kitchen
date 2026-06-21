@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Word Kitchen | Destiny's Magic Word Cooking Game</title>
+  <meta name="description" content="Combine words, cook magical recipes, and complete chef challenges in Destiny's Word Kitchen! Built with love for Destiny.">
+  
+  <!-- Premium Fonts from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- Fullscreen Particle Canvas for Sparkles -->
+  <canvas id="sparkle-canvas"></canvas>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="mascot-container" id="mascot-container">
+        <svg class="mascot-star" viewBox="0 0 100 100" aria-label="Chef Star Mascot">
+          <!-- Star shape -->
+          <polygon points="50,5 64,36 98,36 70,57 81,91 50,70 19,91 30,57 2,36 36,36" fill="url(#star-gradient)" filter="url(#glow)" />
+          <!-- Chef Hat -->
+          <path d="M 35 15 C 32 5, 45 0, 50 8 C 55 0, 68 5, 65 15 L 63 22 L 37 22 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+          <rect x="38" y="21" width="24" height="4" fill="#ef4444" rx="1" />
+          <!-- Face details -->
+          <circle cx="38" cy="48" r="5" fill="#1e1b4b" />
+          <circle cx="62" cy="48" r="5" fill="#1e1b4b" />
+          <!-- Cheeks -->
+          <circle cx="32" cy="55" r="4" fill="#f43f5e" opacity="0.6" />
+          <circle cx="68" cy="55" r="4" fill="#f43f5e" opacity="0.6" />
+          <!-- Smile -->
+          <path d="M 42 58 Q 50 65 58 58" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round" fill="none" />
+          
+          <!-- Gradients and Glow filter -->
+          <defs>
+            <linearGradient id="star-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fcd34d" />
+              <stop offset="100%" stop-color="#f59e0b" />
+            </linearGradient>
+            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="2" result="blur" />
+              <feComposite in="SourceGraphic" in2="blur" operator="over" />
+            </filter>
+          </defs>
+        </svg>
+        <span class="bubble-speech" id="chef-bubble">Welcome to my Word Kitchen, Destiny! Let's cook up something silly! 🍳</span>
+      </div>
+      <h1>Destiny's Word Kitchen</h1>
+      <p class="subtitle">Put words in the cauldron, cook a silly recipe, and complete challenges! 🔮</p>
+    </header>
+
+    <main class="app-main">
+      <div class="kitchen-layout">
+        
+        <!-- Left Side: Cauldron & Cooking Control -->
+        <section class="cooking-center card">
+          <h2>Magical Cooking Cauldron</h2>
+          
+          <div class="recipe-board">
+            <span class="word-placeholder" id="place-adj">Describing Word</span>
+            <span class="recipe-plus">+</span>
+            <span class="word-placeholder" id="place-verb">Action Word</span>
+            <span class="recipe-plus">+</span>
+            <span class="word-placeholder" id="place-noun">Food Word</span>
+          </div>
+
+          <div class="cauldron-container">
+            <div class="steam-container">
+              <span class="steam steam1">💨</span>
+              <span class="steam steam2">🫧</span>
+              <span class="steam steam3">💨</span>
+            </div>
+            
+            <svg class="cauldron-svg" viewBox="0 0 100 100" id="cauldron">
+              <!-- Soup Inside -->
+              <ellipse cx="50" cy="25" rx="35" ry="10" fill="#10b981" id="soup-liquid" />
+              <!-- Soup bubbles -->
+              <circle cx="35" cy="24" r="3" fill="#34d399" opacity="0.8" />
+              <circle cx="50" cy="26" r="4" fill="#34d399" opacity="0.8" />
+              <circle cx="65" cy="23" r="2" fill="#34d399" opacity="0.8" />
+              <!-- Cauldron Body -->
+              <path d="M 15 25 C 15 25, 5 75, 50 85 C 95 85, 85 25, 85 25 Z" fill="#312e81" stroke="#1e1b4b" stroke-width="4" />
+              <!-- Cauldron Rim -->
+              <ellipse cx="50" cy="25" rx="38" ry="12" fill="#1e1b4b" />
+              <ellipse cx="50" cy="25" rx="35" ry="10" fill="#4338ca" />
+              <!-- Cauldron Legs -->
+              <rect x="25" y="80" width="8" height="12" rx="3" fill="#1e1b4b" transform="rotate(-15 25 80)" />
+              <rect x="67" y="80" width="8" height="12" rx="3" fill="#1e1b4b" transform="rotate(15 67 80)" />
+            </svg>
+          </div>
+
+          <div class="action-buttons">
+            <button class="cook-btn" id="btn-cook" disabled>Cook Recipe! 🍳</button>
+            <button class="reset-btn" id="btn-reset">Reset Cauldron 🧹</button>
+          </div>
+        </section>
+
+        <!-- Right Side: Word Pantry shelves -->
+        <section class="word-pantry card">
+          <h2>The Word Pantry</h2>
+          
+          <div class="shelf-category">
+            <h3>🎨 1. Describing Words (Adjectives)</h3>
+            <div class="shelf-buttons" id="shelf-adjectives">
+              <button class="word-btn word-adj" data-word="Sparkly" data-type="adj">Sparkly</button>
+              <button class="word-btn word-adj" data-word="Stinky" data-type="adj">Stinky</button>
+              <button class="word-btn word-adj" data-word="Cosmic" data-type="adj">Cosmic</button>
+              <button class="word-btn word-adj" data-word="Fluffy" data-type="adj">Fluffy</button>
+              <button class="word-btn word-adj" data-word="Glowing" data-type="adj">Glowing</button>
+              <button class="word-btn word-adj" data-word="Sweet" data-type="adj">Sweet</button>
+              <button class="word-btn word-adj" data-word="Magic" data-type="adj">Magic</button>
+              <button class="word-btn word-adj" data-word="Giant" data-type="adj">Giant</button>
+            </div>
+          </div>
+
+          <div class="shelf-category">
+            <h3>⚡ 2. Action Words (Verbs)</h3>
+            <div class="shelf-buttons" id="shelf-verbs">
+              <button class="word-btn word-verb" data-word="Sprinkle" data-type="verb">Sprinkle</button>
+              <button class="word-btn word-verb" data-word="Stir" data-type="verb">Stir</button>
+              <button class="word-btn word-verb" data-word="Bake" data-type="verb">Bake</button>
+              <button class="word-btn word-verb" data-word="Shake" data-type="verb">Shake</button>
+              <button class="word-btn word-verb" data-word="Freeze" data-type="verb">Freeze</button>
+              <button class="word-btn word-verb" data-word="Wiggle" data-type="verb">Wiggle</button>
+            </div>
+          </div>
+
+          <div class="shelf-category">
+            <h3>🧁 3. Food Words (Nouns)</h3>
+            <div class="shelf-buttons" id="shelf-nouns">
+              <button class="word-btn word-noun" data-word="Cupcake" data-type="noun">Cupcake</button>
+              <button class="word-btn word-noun" data-word="Soup" data-type="noun">Soup</button>
+              <button class="word-btn word-noun" data-word="Cookie" data-type="noun">Cookie</button>
+              <button class="word-btn word-noun" data-word="Pizza" data-type="noun">Pizza</button>
+              <button class="word-btn word-noun" data-word="Potion" data-type="noun">Potion</button>
+              <button class="word-btn word-noun" data-word="Star" data-type="noun">Star</button>
+              <button class="word-btn word-noun" data-word="Ice Cream" data-type="noun">Ice Cream</button>
+              <button class="word-btn word-noun" data-word="Jelly" data-type="noun">Jelly</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Bottom Card: Chef Star Challenge -->
+      <section class="card challenge-card">
+        <h2>Chef Star's Magic Challenge 🏆</h2>
+        <div class="challenge-content">
+          <p class="challenge-goal" id="challenge-text">Loading challenge...</p>
+          <div class="challenge-stats">
+            <span class="score-display">Stars Won: <span id="score-val">0</span> ⭐</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Made with sparkles for Destiny 💖 Time to cook! 🍲</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
